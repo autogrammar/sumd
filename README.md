@@ -550,6 +550,14 @@ sumd scaffold ./my-project --type crud
 - **[SUMD.md](./SUMD.md)** — Dokumentacja projektu sumd (wygenerowana)
 - **[SUMR.md](./SUMR.md)** — Raport refaktoryzacji (wygenerowany)
 
+## Repository metadata maintenance
+
+The GitHub description and topics of this repository are maintained centrally
+by the `org-metadata-sync` workflow in
+[semcod/.github](https://github.com/semcod/.github), which runs on its own
+schedule in metadata-only mode. This repository does not need a local trigger
+workflow or an `ORG_SYNC_PAT` secret.
+
 ## License
 
 Licensed under Apache-2.0.
