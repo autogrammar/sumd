@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-015",
+  "summary": "Retire the failing trigger-org-sync workflow (central metadata sync covers it)",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-015/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".github/workflows/trigger-org-sync.yml",
+    "README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "7c6c0bacd535ba51555e4316d71aa02f0e73bd1b",
+    "targetBranch": "main",
+    "outcome": "autogrammar/sumd no longer runs a push-triggered workflow that fails on every push; semcod/.github org-metadata-sync keeps its description and topics in sync centrally.",
+    "nonGoals": [
+      "No source or package change.",
+      "No change to the central coordinator or its secrets."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Delete the consumer trigger; the managed central schedule (semcod/.github PR #10) is the single metadata writer.",
+      "components": [
+        {
+          "name": "governance",
+          "paths": [
+            ".github/workflows/trigger-org-sync.yml",
+            "README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore .github/workflows/trigger-org-sync.yml from the parent commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-015/README.md"
+      }
+    ]
+  }
+}
